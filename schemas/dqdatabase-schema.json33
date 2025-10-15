@@ -1,0 +1,580 @@
+{
+  "database": "mysql+mysqlconnector://root:Baps%401234@localhost:3306/dqdatabase?charset=utf8mb4",
+  "tables": {
+    "dq_dataset": {
+      "table_name": "dq_dataset",
+      "columns": [
+        {
+          "name": "dataset_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "dataset_name",
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "business_domain",
+          "type": "VARCHAR(100)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "system_name",
+          "type": "VARCHAR(100)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "dataset_id"
+      ],
+      "foreign_keys": [],
+      "indexes": []
+    },
+    "dq_incident": {
+      "table_name": "dq_incident",
+      "columns": [
+        {
+          "name": "incident_id",
+          "type": "VARCHAR(36)",
+          "nullable": false,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "dataset_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "rule_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "severity",
+          "type": "VARCHAR(16)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "first_detected_at",
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "last_detected_at",
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(16)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "incident_id"
+      ],
+      "foreign_keys": [],
+      "indexes": []
+    },
+    "dq_result": {
+      "table_name": "dq_result",
+      "columns": [
+        {
+          "name": "result_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "run_id",
+          "type": "VARCHAR(36)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "rule_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "dataset_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "total_records",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "failed_records",
+          "type": "BIGINT",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "fail_percent",
+          "type": "DECIMAL(6, 3)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(10)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "result_id"
+      ],
+      "foreign_keys": [],
+      "indexes": []
+    },
+    "dq_rule": {
+      "table_name": "dq_rule",
+      "columns": [
+        {
+          "name": "rule_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "rule_code",
+          "type": "VARCHAR(120)",
+          "nullable": false,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "dimension",
+          "type": "VARCHAR(60)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "rule_id"
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "rule_code",
+          "columns": [
+            "rule_code"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    "dq_run": {
+      "table_name": "dq_run",
+      "columns": [
+        {
+          "name": "run_id",
+          "type": "VARCHAR(36)",
+          "nullable": false,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "dataset_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "start_time",
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "end_time",
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "total_rules",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "total_failures",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "default": "CURRENT_TIMESTAMP",
+          "primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "run_id"
+      ],
+      "foreign_keys": [],
+      "indexes": []
+    },
+    "fact_dq_kpi_daily": {
+      "table_name": "fact_dq_kpi_daily",
+      "columns": [
+        {
+          "name": "date",
+          "type": "DATE",
+          "nullable": false,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "dataset_id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "completeness_pct",
+          "type": "DECIMAL(5, 2)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "validity_pct",
+          "type": "DECIMAL(5, 2)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "uniqueness_pct",
+          "type": "DECIMAL(5, 2)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "fk_coverage_pct",
+          "type": "DECIMAL(5, 2)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "recon_coverage_pct",
+          "type": "DECIMAL(5, 2)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "freshness_hours",
+          "type": "DECIMAL(6, 2)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "drift_psi",
+          "type": "DECIMAL(6, 3)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "dq_score_overall",
+          "type": "DECIMAL(5, 2)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "date",
+        "dataset_id"
+      ],
+      "foreign_keys": [],
+      "indexes": []
+    },
+    "fact_sku_kpi_daily": {
+      "table_name": "fact_sku_kpi_daily",
+      "columns": [
+        {
+          "name": "date",
+          "type": "DATE",
+          "nullable": false,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "mismatch_sku_pct",
+          "type": "DECIMAL(5, 2)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "missing_sku_pct",
+          "type": "DECIMAL(5, 2)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "inactive_sku_pct",
+          "type": "DECIMAL(5, 2)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "price_drift_pct",
+          "type": "DECIMAL(5, 2)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "uom_mismatch_pct",
+          "type": "DECIMAL(5, 2)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "desc_drift_pct",
+          "type": "DECIMAL(5, 2)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "overall_sku_health",
+          "type": "DECIMAL(5, 2)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "date"
+      ],
+      "foreign_keys": [],
+      "indexes": []
+    },
+    "sku_mismatch_log": {
+      "table_name": "sku_mismatch_log",
+      "columns": [
+        {
+          "name": "mismatch_id",
+          "type": "VARCHAR(36)",
+          "nullable": false,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "sku",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "issue_type",
+          "type": "VARCHAR(40)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "systems_involved",
+          "type": "VARCHAR(100)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "hana_status",
+          "type": "VARCHAR(16)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "mm_status",
+          "type": "VARCHAR(16)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "ibp_status",
+          "type": "VARCHAR(16)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "detected_on",
+          "type": "DATE",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "severity",
+          "type": "VARCHAR(16)",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "mismatch_id"
+      ],
+      "foreign_keys": [],
+      "indexes": []
+    },
+    "sql_queries": {
+      "table_name": "sql_queries",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "question",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "sql_query",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "database_schema",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "execution_time",
+          "type": "FLOAT",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "success",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        },
+        {
+          "name": "error_message",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "primary_key": false
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "ix_sql_queries_id",
+          "columns": [
+            "id"
+          ],
+          "unique": false
+        }
+      ]
+    }
+  },
+  "total_tables": 9,
+  "metadata": {
+    "exported_at": "2025-10-14T18:09:18.396898",
+    "database_url": "mysql+mysqlconnector://root:Baps%401234@localhost:3306/dqdatabase?charset=utf8mb4",
+    "total_tables": 9
+  }
+}
